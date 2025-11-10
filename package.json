@@ -1,0 +1,27 @@
+{
+  "name": "app-youtrack",
+  "version": "1.0.0",
+  "private": true,
+  "description": "YouTrack App: MAIN_MENU_ITEM with projects list and server-persisted flag",
+  "main": "dist/app.js",
+  "scripts": {
+    "build": "esbuild src/index.tsx --bundle --outfile=dist/app.js --sourcemap --format=iife --global-name=App --loader:.js=jsx --loader:.css=css --loader:.svg=dataurl --loader:.png=dataurl --loader:.woff2=dataurl --loader:.woff=dataurl --loader:.ttf=dataurl",
+    "dev": "npm run build -- --watch",
+    "dev:proxy": "node dev-server.cjs",
+    "typecheck": "tsc --noEmit",
+    "package": "npm run build && powershell -NoProfile -Command \"New-Item -ItemType Directory -Force -Path release | Out-Null; Compress-Archive -Path app-manifest.json,manifest.json,dist -DestinationPath release\\youtrack-app.zip -Force\""
+  },
+  "dependencies": {
+    "@jetbrains/ring-ui": "^5.0.83",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "@types/react": "^18.3.3",
+    "@types/react-dom": "^18.3.0",
+    "esbuild": "^0.23.0",
+    "http-proxy-middleware": "^3.0.3",
+    "express": "^4.21.1",
+    "typescript": "^5.5.3"
+  }
+}

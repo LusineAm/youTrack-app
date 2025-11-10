@@ -1,0 +1,22 @@
+{
+  "id": "test-management-toggle",
+  "name": "test-management-toggle",
+  "version": "1.0.0",
+  "description": "Lists projects and toggles server-global Test Management flag",
+  "entry": "dist/app.js",
+  "extensionPoints": {
+    "MAIN_MENU_ITEM": [
+      {
+        "title": "Test Management",
+        "route": "/tm",
+        "icon": "",
+        "entry": "dist/app.js"
+      }
+    ]
+  },
+  "permissions": [
+    "READ_PROJECTS",
+    "APP_STORAGE_READ",
+    "APP_STORAGE_WRITE"
+  ]
+}
